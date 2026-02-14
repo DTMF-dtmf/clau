@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Para: Clau - De: Nexx</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: url('fotos/fondo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            touch-action: manipulation;
+        }
+
+        html {
+            height: -webkit-fill-available;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background-color: #ffffffdd;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(142, 68, 123, 0.25);
+            overflow: hidden;
+            padding: 20px 16px 25px;
+            border: 2px solid #fff9;
+            margin: auto;
+        }
+
+        /* PANTALLA DE INICIO */
+        .screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            min-height: 60vh;
+            transition: opacity 0.5s ease;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .start-screen h1 {
+            font-size: clamp(2rem, 8vw, 2.5rem);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-weight: 300;
+            line-height: 1.2;
+        }
+
+        .start-screen .de {
+            font-size: clamp(1.3rem, 5vw, 1.6rem);
+            letter-spacing: 4px;
+            color: #b14a7a;
+        }
+
+        .start-screen .para {
+            font-size: clamp(1.5rem, 6vw, 1.9rem);
+            font-weight: 600;
+            color: #9b3e6b;
+            margin-top: -5px;
+        }
+
+        .start-screen .heart {
+            font-size: clamp(2.5rem, 10vw, 3rem);
+            margin: 15px 0 10px;
+            filter: drop-shadow(0 4px 6px #e2a4c0);
+        }
+
+        .btn-start {
+            background: #d47b9d;
+            border: none;
+            color: white;
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            padding: 16px 32px;
+            width: 80%;
+            max-width: 280px;
+            border-radius: 60px;
+            margin-top: 30px;
+            box-shadow: 0 8px 0 #9b3e6b, 0 8px 20px #e2a4c0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.1s ease;
+            border: 2px solid #ffe9f3;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+        }
+
+        .btn-start:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #9b3e6b, 0 8px 20px #e2a4c0;
+        }
+
+        /* SECUENCIA DE FOTOS */
+        .photos-screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s;
+            width: 100%;
+        }
+
+        .photos-screen.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        .photo-card {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            border-radius: 36px;
+            background: #fff2f7;
+            padding: 20px 12px 25px;
+            box-shadow: inset 0 -3px 10px #ffe2f0, 0 15px 25px #cfa6bf;
+            margin-bottom: 8px;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        .photo-card.active {
+            display: flex;
+        }
+
+        .photo-frame {
+            width: min(240px, 65vw);
+            height: min(240px, 65vw);
+            border-radius: 36px 36px 36px 10px;
+            background: #ffe5f0;
+            box-shadow: 0 8px 0 #b2829e, 0 0 0 4px white, 0 15px 25px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 10px 0 20px;
+            transition: all 0.3s;
+        }
+
+        .photo-card.highlight .photo-frame {
+            box-shadow: 0 0 0 4px #ffcf9a, 0 0 0 8px #ffe6b3, 0 15px 25px #be7e9e;
+            transform: scale(1.02);
+            animation: glow 1.8s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 0 3px #fbb1c4, 0 0 0 6px #ffd2df, 0 15px 25px #be7e9e; }
+            100% { box-shadow: 0 0 0 6px #ffb6d1, 0 0 0 12px #ffd9e8, 0 20px 30px #d68fb2; }
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            background-color: #c9a3b5;
+        }
+
+        .photo-text {
+            font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+            text-align: center;
+            font-family: 'Georgia', cursive;
+            color: #572c42;
+            background: rgba(255, 245, 250, 0.8);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            padding: 15px 15px;
+            border-radius: 50px 50px 50px 10px;
+            width: 95%;
+            max-width: 320px;
+            line-height: 1.4;
+            border: 2px dashed #d47b9d;
+            box-shadow: 0 4px 0 #e7b5cf;
+            margin-top: 10px;
+            word-break: break-word;
+        }
+
+        .big-text {
+            font-size: clamp(1.6rem, 6vw, 2.3rem);
+            font-weight: 700;
+            color: #a1325c;
+            text-shadow: 3px 3px 0 #fbc1d5;
+        }
+
+        .audio-control {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #b39aaa;
+            text-align: center;
+            padding: 5px;
+        }
+
+        button {
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Prevenir zoom en inputs y botones */
+        input, button, textarea {
+            font-size: 16px;
+        }
+
+        /* Ajuste para notch y bordes redondeados */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+                padding-top: max(12px, env(safe-area-inset-top));
+                padding-bottom: max(12px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Pantalla de inicio con botón -->
+        <div id="startScreen" class="screen start-screen">
+            <h1 class="de">de: Nexx</h1>
+            <h1 class="para">Para: Clau</h1>
+            <div class="heart">🌷</div>
+            <button class="btn-start" id="startBtn">▶ Tocar para abrir</button>
+        </div>
+
+        <!-- Pantalla de fotos (inicia oculta) -->
+        <div id="photosScreen" class="photos-screen">
+            <!-- Foto 1 -->
+            <div class="photo-card" id="photo1">
+                <div class="photo-frame">
+                    <div class="photo-placeholder" style="background-image: url('fotos/foto1.jpg');"></div>
+                </div>
+                <div class="photo-text">"Tu amistad es ese regalo inesperado..."</div>
+            </div>
+            <!-- Foto 2 -->
+            <div class="photo-card" id="photo2">
+                <div class="photo-frame">
+                    <div class="photo-placeholder" style="background-image: url('fotos/foto2.jpg');"></div>
+                </div>
+                <div class="photo-text">"...que la vida me dio, sencillo..."</div>
+            </div>
+            <!-- Foto 3 -->
+            <div class="photo-card" id="photo3">
+                <div class="photo-frame">
+                    <div class="photo-placeholder" style="background-image: url('fotos/foto3.jpg');"></div>
+                </div>
+                <div class="photo-text">"...pero invaluable..."</div>
+            </div>
+            <!-- Foto 4 -->
+            <div class="photo-card" id="photo4">
+                <div class="photo-frame">
+                    <div class="photo-placeholder" style="background-image: url('fotos/foto4.jpg');"></div>
+                </div>
+                <div class="photo-text">"...porque en cada conversación..."</div>
+            </div>
+            <!-- Foto 5 (DESTACADA) -->
+            <div class="photo-card highlight" id="photo5">
+                <div class="photo-frame">
+                    <div class="photo-placeholder" style="background-image: url('fotos/foto5.jpg');"></div>
+                </div>
+                <div class="photo-text big-text">"...y en cada risa..."</div>
+            </div>
+            <!-- Foto 6 -->
+            <div class="photo-card" id="photo6">
+                <div class="photo-frame">
+                    <div class="photo-placeholder" style="background-image: url('fotos/foto6.jpg');"></div>
+                </div>
+                <div class="photo-text">"...encuentro un pedacito de felicidad."</div>
+            </div>
+            <!-- Foto 7 -->
+            <div class="photo-card" id="photo7">
+                <div class="photo-frame">
+                    <div class="photo-placeholder" style="background-image: url('fotos/foto7.jpg');"></div>
+                </div>
+                <div class="photo-text">🌷 Gracias por existir.<br><span style="font-size:1rem;">- Nexx</span></div>
+            </div>
+            <div class="audio-control">🎵 sonando: fondo musical</div>
+        </div>
+    </div>
+
+    <!-- Elemento de audio oculto -->
+    <audio id="bgMusic" loop preload="auto" playsinline>
+        <source src="musica/fondo.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <script>
+        (function() {
+            const startScreen = document.getElementById('startScreen');
+            const photosScreen = document.getElementById('photosScreen');
+            const startBtn = document.getElementById('startBtn');
+            const audio = document.getElementById('bgMusic');
+            
+            // Array con los IDs de las fotos en orden
+            const photoIds = ['photo1', 'photo2', 'photo3', 'photo4', 'photo5', 'photo6', 'photo7'];
+            
+            function showPhoto(index) {
+                photoIds.forEach(id => {
+                    document.getElementById(id).classList.remove('active');
+                });
+                document.getElementById(photoIds[index]).classList.add('active');
+            }
+
+            function startPhotoSequence() {
+                // Ocultar pantalla inicio, mostrar fotos
+                startScreen.style.display = 'none';
+                photosScreen.classList.add('visible');
+                
+                // Configurar audio para móviles
+                audio.volume = 0.5;
+                
+                // Intentar reproducir música (necesario para móviles)
+                const playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Auto-reproducción bloqueada en móvil, esperando interacción:", error);
+                        // En móviles, a veces necesita un toque adicional
+                        document.addEventListener('touchstart', function playOnTouch() {
+                            audio.play();
+                            document.removeEventListener('touchstart', playOnTouch);
+                        }, { once: true });
+                    });
+                }
+                
+                let idx = 0;
+                
+                function nextPhoto() {
+                    if (idx >= photoIds.length) return;
+                    
+                    showPhoto(idx);
+                    
+                    // Tiempos ajustados para móviles
+                    let tiempo = 4000; // default 4 segundos
+                    if (idx === 4) tiempo = 6000; // foto 5 (índice 4) más tiempo
+                    if (idx === 6) tiempo = 5000; // foto 7 un poquito más
+                    
+                    idx++;
+                    if (idx <= photoIds.length) {
+                        setTimeout(nextPhoto, tiempo);
+                    }
+                }
+                
+                // Iniciamos la secuencia
+                nextPhoto();
+            }
+
+            // Evento del botón (funciona mejor en móviles con touch)
+            startBtn.addEventListener('click', startPhotoSequence);
+            startBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault(); // Prevenir zoom en doble tap
+                startPhotoSequence();
+            }, { passive: false });
+
+            // Precarga
+            window.addEventListener('load', () => {
+                startScreen.style.display = 'flex';
+                photosScreen.classList.remove('visible');
+                
+                // Precargar imágenes (opcional pero recomendado)
+                photoIds.forEach(id => {
+                    const img = document.querySelector(`#${id} .photo-placeholder`);
+                    if (img) {
+                        const bg = window.getComputedStyle(img).backgroundImage;
+                        const src = bg.replace(/url\((['"])?(.*?)\1\)/gi, '$2');
+                        if (src && src !== 'none') {
+                            const preloadImg = new Image();
+                            preloadImg.src = src;
+                        }
+                    }
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
